@@ -1,0 +1,13 @@
+# Tabular AI services (crop-model, fertilizer-model, irrigation-model, yield_model)
+# Verified environment: Python 3.15.0
+# Note: disease-model requires Python 3.12 and uses disease-model/requirements.txt
+Flask==3.1.3
+flask-cors==6.0.5
+joblib==1.6.0
+numpy==2.5.4
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.18.1
+
+# Training-only (used in irrigation-model/note.ipynb, not required at Flask inference time)
+imbalanced-learn==0.14.2

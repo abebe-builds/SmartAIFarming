@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="saf-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E355B" />
+      <stop offset="52%" stop-color="#0F1C33" />
+      <stop offset="100%" stop-color="#070D1A" />
+    </linearGradient>
+    <radialGradient id="saf-aura" cx="32" cy="21" r="27" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8BC5A" stop-opacity="0.34" />
+      <stop offset="65%" stop-color="#55B3E0" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#55B3E0" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="saf-wing-l" x1="14" y1="18" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE8A0" />
+      <stop offset="100%" stop-color="#D49A30" />
+    </linearGradient>
+    <linearGradient id="saf-wing-r" x1="50" y1="18" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8BE5E" />
+      <stop offset="100%" stop-color="#B07A1C" />
+    </linearGradient>
+    <linearGradient id="saf-core" x1="27" y1="9" x2="37" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8FAFF" />
+      <stop offset="50%" stop-color="#6DC7EE" />
+      <stop offset="100%" stop-color="#2B86B8" />
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#saf-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#saf-aura)" />
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="rgba(245,220,150,0.28)" stroke-width="1.5" />
+
+  <!-- Twin sculpted harvest-gold leaf wings -->
+  <path d="M32 45 C23.5 41 12.5 32.5 13.5 19 C24 20 30 27.5 32 45 Z" fill="url(#saf-wing-l)" />
+  <path d="M32 45 C40.5 41 51.5 32.5 50.5 19 C40 20 34 27.5 32 45 Z" fill="url(#saf-wing-r)" />
+
+  <!-- Central sky-dew AI precision stem & diamond crown -->
+  <path d="M32 27.5 V45.5" stroke="#FFF4D2" stroke-opacity="0.65" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M32 9.5 L37.8 19 L32 28.5 L26.2 19 Z" fill="url(#saf-core)" />
+  <path d="M32 14 L34.6 19 L32 24 L29.4 19 Z" fill="#FFFFFF" fill-opacity="0.62" />
+
+  <!-- Precision soil furrow & irrigation arcs -->
+  <path d="M18.5 47.5 Q32 41.5 45.5 47.5" stroke="#79CEF2" stroke-opacity="0.88" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M24 52.8 Q32 48.6 40 52.8" stroke="#F0CA6C" stroke-opacity="0.88" stroke-width="2.1" stroke-linecap="round" />
+</svg>

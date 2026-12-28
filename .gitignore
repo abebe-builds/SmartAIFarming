@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build & framework caches
+dist/
+.output/
+.tanstack/
+.vinxi/
+
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+
+# Python virtual environment & caches
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Trained ML models & large datasets
+*.pkl
+*.h5
+datasets/PlantVillage/
+
+# Logs & editor settings
+*.log
+.vscode/
+.DS_Store

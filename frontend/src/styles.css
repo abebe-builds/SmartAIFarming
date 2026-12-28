@@ -1,0 +1,893 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Midnight Sapphire & Harvest Gold (default dark)
+ * Porcelain Ivory & Royal Navy (light)
+ * Exact restored HEAD:1449630 layout & structure.
+ */
+
+@theme inline {
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --font-editorial: "Newsreader", Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-pine: var(--pine);
+  --color-pine-hover: var(--pine-hover);
+  --color-leaf: var(--leaf);
+  --color-sage: var(--sage);
+  --color-amber: var(--amber);
+  --color-harvest: var(--harvest);
+  --color-soil: var(--soil);
+  --color-water: var(--water);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root,
+.dark {
+  --radius: 0.875rem;
+
+  /* Midnight Sapphire & Harvest Gold — luxury satellite-ag telemetry dark */
+  --background: #0B1220;
+  --foreground: #F5F3EC;
+  --card: #121B2E;
+  --card-foreground: #F5F3EC;
+  --popover: #141F35;
+  --popover-foreground: #F5F3EC;
+  --primary: #E3B04B;
+  --primary-hover: #D29D35;
+  --primary-foreground: #151005;
+  --secondary: #19253D;
+  --secondary-foreground: #F5F3EC;
+  --muted: #18233A;
+  --muted-foreground: #9BA9C2;
+  --accent: #1E2C47;
+  --accent-foreground: #F5F3EC;
+  --destructive: #DC544A;
+  --destructive-foreground: #FFFFFF;
+  --border: #23324D;
+  --input: #273856;
+  --ring: #E3B04B;
+
+  /* Brand & agricultural semantic spectrum harmonized over sapphire */
+  --pine: #E3B04B;
+  --pine-hover: #D29D35;
+  --leaf: #52CA91;
+  --sage: #8EA4BD;
+  --amber: #E5A644;
+  --harvest: #F2CB6E;
+  --soil: #D28F65;
+  --water: #55B3E0;
+
+  --chart-1: #E3B04B;
+  --chart-2: #55B3E0;
+  --chart-3: #52CA91;
+  --chart-4: #D28F65;
+  --chart-5: #F2CB6E;
+
+  --sidebar: #080E1A;
+  --sidebar-foreground: #F5F3EC;
+  --sidebar-primary: #E3B04B;
+  --sidebar-primary-foreground: #151005;
+  --sidebar-accent: #141F35;
+  --sidebar-accent-foreground: #F5F3EC;
+  --sidebar-border: #1C2942;
+  --sidebar-ring: #E3B04B;
+
+  /* Volumetric botanical palette (Midnight Sapphire & Harvest Gold) */
+  --botanical-stem-dark: #1B3048;
+  --botanical-stem: #4C7C73;
+  --botanical-leaf-lit: rgba(112, 224, 174, 0.56);
+  --botanical-leaf-mid: rgba(48, 152, 114, 0.42);
+  --botanical-leaf-shade: rgba(16, 62, 54, 0.62);
+  --botanical-vein: #9DF0C8;
+  --botanical-grain-hi: #FFF0B5;
+  --botanical-grain: #E5B24C;
+  --botanical-grain-mid: #B98324;
+  --botanical-grain-shadow: #6E4B0D;
+  --botanical-dew: #74CDF2;
+  --botanical-halo: #E8BC5A;
+  --botanical-horizon-a: rgba(24, 42, 72, 0.42);
+  --botanical-horizon-b: rgba(12, 22, 39, 0.72);
+  --botanical-horizon-base: rgba(8, 14, 26, 0.94);
+  --botanical-horizon-rim: rgba(227, 176, 75, 0.22);
+
+  --auth-botanical-stroke: #5684A8;
+  --auth-botanical-vein: #F4D27C;
+  --auth-botanical-rim: #A8E6FA;
+  --auth-botanical-lit-a: rgba(102, 214, 172, 0.44);
+  --auth-botanical-lit-b: rgba(74, 168, 198, 0.28);
+  --auth-botanical-shade-a: rgba(34, 108, 96, 0.48);
+  --auth-botanical-shade-b: rgba(14, 34, 58, 0.64);
+  --auth-botanical-sheen: rgba(255, 240, 181, 0.62);
+  --auth-dew-shadow: rgba(4, 10, 20, 0.45);
+  --botanical-back-opacity: 0.24;
+
+  /* Refined sapphire & sky horizon glow — clean, crisp, zero muddy haze */
+  --gradient-primary: linear-gradient(135deg, #F2CC70 0%, #E3B04B 54%, #C48E28 100%);
+  --gradient-hero:
+    radial-gradient(58% 54% at 50% -14%, rgba(69, 134, 214, 0.20), transparent 72%),
+    radial-gradient(38% 42% at 88% -8%, rgba(227, 176, 75, 0.11), transparent 72%),
+    radial-gradient(32% 36% at 12% -4%, rgba(85, 179, 224, 0.09), transparent 70%);
+  --gradient-card: linear-gradient(165deg, rgba(22, 33, 55, 0.88), rgba(14, 22, 38, 0.80));
+  --shadow-glow:
+    0 18px 46px -14px rgba(227, 176, 75, 0.26),
+    0 0 0 1px rgba(227, 176, 75, 0.24);
+  --shadow-elegant:
+    0 36px 96px -24px rgba(2, 6, 16, 0.86),
+    0 10px 28px -10px rgba(2, 6, 16, 0.56),
+    0 0 64px -26px rgba(69, 134, 214, 0.22);
+}
+
+/* Porcelain Ivory & Royal Navy — refined luxury daylight theme */
+.light,
+[data-theme="light"] {
+  --background: #F6F5F0;
+  --foreground: #132033;
+  --card: #FFFFFF;
+  --card-foreground: #132033;
+  --popover: #FFFFFF;
+  --popover-foreground: #132033;
+  --primary: #1A2E4C;
+  --primary-hover: #13233B;
+  --primary-foreground: #FAF8F2;
+  --secondary: #ECEAE1;
+  --secondary-foreground: #132033;
+  --muted: #ECEAE1;
+  --muted-foreground: #526178;
+  --accent: #E6E3D8;
+  --accent-foreground: #132033;
+  --destructive: #B83A30;
+  --destructive-foreground: #FFFFFF;
+  --border: #DCD9CE;
+  --input: #C6C2B5;
+  --ring: #1A2E4C;
+
+  --pine: #1A2E4C;
+  --pine-hover: #13233B;
+  --leaf: #1E7D54;
+  --sage: #697B91;
+  --amber: #A66B10;
+  --harvest: #9B6C12;
+  --soil: #9A5530;
+  --water: #1D6E96;
+
+  --chart-1: #1A2E4C;
+  --chart-2: #1D6E96;
+  --chart-3: #9B6C12;
+  --chart-4: #9A5530;
+  --chart-5: #1E7D54;
+
+  --sidebar: #EFECE3;
+  --sidebar-foreground: #132033;
+  --sidebar-primary: #1A2E4C;
+  --sidebar-primary-foreground: #FAF8F2;
+  --sidebar-accent: #E5E1D5;
+  --sidebar-accent-foreground: #132033;
+  --sidebar-border: #D9D5C8;
+  --sidebar-ring: #1A2E4C;
+
+  /* Volumetric botanical plate tokens (Porcelain Ivory & Royal Navy) */
+  --botanical-stem-dark: #1E324D;
+  --botanical-stem: #365C52;
+  --botanical-leaf-lit: rgba(70, 166, 122, 0.42);
+  --botanical-leaf-mid: rgba(36, 114, 82, 0.34);
+  --botanical-leaf-shade: rgba(18, 56, 44, 0.42);
+  --botanical-vein: #1B5E42;
+  --botanical-grain-hi: #E8BA54;
+  --botanical-grain: #B47F1B;
+  --botanical-grain-mid: #8B5F0F;
+  --botanical-grain-shadow: #543705;
+  --botanical-dew: #1D6E96;
+  --botanical-halo: #D8AC4C;
+  --botanical-horizon-a: rgba(226, 222, 209, 0.55);
+  --botanical-horizon-b: rgba(235, 232, 222, 0.72);
+  --botanical-horizon-base: rgba(246, 245, 240, 0.92);
+  --botanical-horizon-rim: rgba(155, 108, 18, 0.22);
+
+  --auth-botanical-stroke: #2B4568;
+  --auth-botanical-vein: #1B5E42;
+  --auth-botanical-rim: #B88424;
+  --auth-botanical-lit-a: rgba(66, 158, 118, 0.36);
+  --auth-botanical-lit-b: rgba(34, 114, 146, 0.20);
+  --auth-botanical-shade-a: rgba(34, 108, 82, 0.42);
+  --auth-botanical-shade-b: rgba(24, 52, 82, 0.28);
+  --auth-botanical-sheen: rgba(184, 132, 36, 0.56);
+  --auth-dew-shadow: rgba(19, 32, 51, 0.20);
+  --botanical-back-opacity: 0.16;
+
+  --gradient-primary: linear-gradient(135deg, #274470 0%, #1A2E4C 56%, #112036 100%);
+  --gradient-hero:
+    radial-gradient(56% 52% at 50% -14%, rgba(26, 46, 76, 0.09), transparent 72%),
+    radial-gradient(36% 42% at 88% -8%, rgba(184, 132, 36, 0.08), transparent 72%),
+    radial-gradient(30% 34% at 14% -4%, rgba(29, 110, 150, 0.06), transparent 70%);
+  --gradient-card: linear-gradient(165deg, rgba(255, 255, 255, 0.96), rgba(250, 249, 245, 0.92));
+  --shadow-glow:
+    0 14px 36px -14px rgba(26, 46, 76, 0.22),
+    0 0 0 1px rgba(184, 132, 36, 0.22);
+  --shadow-elegant:
+    0 28px 64px -24px rgba(19, 32, 51, 0.16),
+    0 8px 20px -10px rgba(19, 32, 51, 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  ::selection {
+    background-color: rgba(227, 176, 75, 0.30);
+    color: #FAF8F2;
+  }
+
+  html.light ::selection {
+    background-color: rgba(26, 46, 76, 0.16);
+    color: #0D192B;
+  }
+
+  /* Refined scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080E1A;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #22324F;
+    border: 2px solid #080E1A;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334A72;
+  }
+
+  html.light ::-webkit-scrollbar-track {
+    background: #EFECE3;
+  }
+  html.light ::-webkit-scrollbar-thumb {
+    background: #C5C0B2;
+    border: 2px solid #EFECE3;
+  }
+  html.light ::-webkit-scrollbar-thumb:hover {
+    background: #A7A192;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image:
+      radial-gradient(960px 440px at 50% -12%, rgba(69, 134, 214, 0.12), transparent 64%),
+      radial-gradient(720px 360px at 92% -10%, rgba(227, 176, 75, 0.07), transparent 64%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    transition: background-color 220ms ease, color 220ms ease;
+  }
+
+  html.light body {
+    background-image:
+      radial-gradient(960px 460px at 50% -12%, rgba(26, 46, 76, 0.065), transparent 66%),
+      radial-gradient(700px 360px at 92% -8%, rgba(184, 132, 36, 0.06), transparent 64%);
+  }
+
+  /* Ultra-subtle matte film grain (zero banding) */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  html.light body::after {
+    opacity: 0.012;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+}
+
+@layer utilities {
+  /* Crisp Midnight Sapphire glass planes */
+  .glass {
+    background: linear-gradient(
+      165deg,
+      rgba(22, 33, 55, 0.80) 0%,
+      rgba(13, 20, 36, 0.72) 100%
+    );
+    backdrop-filter: blur(20px) saturate(130%);
+    border: 1px solid rgba(190, 210, 240, 0.095);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.075),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.30),
+      0 14px 38px -18px rgba(2, 6, 16, 0.70);
+  }
+  .glass-strong {
+    background: linear-gradient(
+      165deg,
+      rgba(24, 36, 60, 0.90) 0%,
+      rgba(14, 22, 39, 0.84) 100%
+    );
+    backdrop-filter: blur(28px) saturate(140%);
+    border: 1px solid rgba(190, 210, 240, 0.13);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.10),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.36),
+      0 26px 64px -22px rgba(2, 6, 16, 0.82);
+  }
+
+  /* Porcelain Ivory light glass planes */
+  html.light .glass {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(251, 250, 247, 0.91) 100%
+    );
+    border: 1px solid rgba(19, 32, 51, 0.085);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 12px 32px -20px rgba(19, 32, 51, 0.16),
+      0 2px 6px -2px rgba(19, 32, 51, 0.05);
+  }
+  html.light .glass-strong {
+    background: linear-gradient(
+      165deg,
+      rgba(255, 254, 250, 0.98) 0%,
+      rgba(247, 244, 236, 0.94) 100%
+    );
+    border: 1px solid rgba(155, 108, 18, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 26px 58px -24px rgba(26, 46, 76, 0.16),
+      0 6px 18px -8px rgba(155, 108, 18, 0.10);
+  }
+
+  /* Active sidebar pill — Harvest Gold on sapphire (dark), floating white + Royal Navy (light) */
+  .nav-active-pill {
+    background: linear-gradient(
+      90deg,
+      rgba(227, 176, 75, 0.16) 0%,
+      rgba(85, 179, 224, 0.06) 62%,
+      transparent 100%
+    );
+    box-shadow:
+      inset 0 0 0 1px rgba(227, 176, 75, 0.30),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 6px 18px -8px rgba(227, 176, 75, 0.28);
+  }
+  .nav-active-bar {
+    background: linear-gradient(180deg, #F8D989 0%, #D69B32 100%);
+    box-shadow: 0 0 10px rgba(227, 176, 75, 0.72);
+  }
+
+  html.light .nav-active-pill {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F5 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(26, 46, 76, 0.16),
+      0 4px 14px -6px rgba(19, 32, 51, 0.16),
+      0 1px 2px rgba(19, 32, 51, 0.05);
+  }
+  html.light .nav-active-bar {
+    background: linear-gradient(180deg, #274470 0%, #162845 100%);
+    box-shadow: 0 0 6px rgba(26, 46, 76, 0.28);
+  }
+
+  /* Champagne Ivory → Burnished Harvest Gold → Sky Dew display gradient */
+  .text-gradient {
+    background: linear-gradient(120deg, #FAF8F2 0%, #F5DA90 34%, #E3B04B 64%, #74C7EE 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  html.light .text-gradient {
+    background: linear-gradient(120deg, #101E33 0%, #1A2E4C 42%, #2D5C8E 72%, #A67418 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(227, 176, 75, 0.36),
+      0 0 48px -10px rgba(69, 134, 214, 0.42);
+  }
+
+  /* Subtle precision survey grid */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(190, 210, 240, 0.036) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 210, 240, 0.036) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 24%, black 18%, transparent 70%);
+  }
+
+  html.light .grid-bg {
+    background-image:
+      linear-gradient(rgba(19, 32, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19, 32, 51, 0.045) 1px, transparent 1px);
+  }
+
+  .rim-light {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 8px 28px -8px rgba(227, 176, 75, 0.36);
+  }
+
+  /* Precision-cut recessed glass form controls */
+  input.glass,
+  textarea.glass,
+  button[role="combobox"].glass {
+    background: rgba(8, 14, 26, 0.72);
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.20) 0%, rgba(255, 255, 255, 0.015) 100%);
+    border: 1px solid rgba(190, 210, 240, 0.12);
+    color: #F5F3EC;
+    box-shadow:
+      inset 0 1px 2px rgba(0, 0, 0, 0.44),
+      0 1px 0 rgba(255, 255, 255, 0.035);
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  input.glass::placeholder,
+  textarea.glass::placeholder {
+    color: rgba(155, 169, 194, 0.72);
+  }
+  input.glass:hover:not(:disabled),
+  textarea.glass:hover:not(:disabled),
+  button[role="combobox"].glass:hover:not(:disabled) {
+    background-color: rgba(11, 18, 34, 0.84);
+    border-color: rgba(190, 210, 240, 0.24);
+  }
+
+  html.light input.glass,
+  html.light textarea.glass,
+  html.light button[role="combobox"].glass {
+    background: #F4F1E9;
+    background-image: linear-gradient(180deg, rgba(19, 32, 51, 0.025) 0%, rgba(255, 255, 255, 0.35) 100%);
+    border: 1px solid rgba(26, 46, 76, 0.14);
+    color: #132033;
+    box-shadow:
+      inset 0 1px 2px rgba(19, 32, 51, 0.05),
+      0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  html.light input.glass::placeholder,
+  html.light textarea.glass::placeholder {
+    color: rgba(82, 97, 120, 0.68);
+  }
+  html.light input.glass:hover:not(:disabled),
+  html.light textarea.glass:hover:not(:disabled),
+  html.light button[role="combobox"].glass:hover:not(:disabled) {
+    background-color: #FAF8F2;
+    border-color: rgba(155, 108, 18, 0.40);
+  }
+
+  /* Blend Chrome/Edge autofill seamlessly into Midnight Sapphire & Porcelain Ivory */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-box-shadow:
+      0 0 0 1000px #101A2E inset,
+      inset 0 1px 2px rgba(0, 0, 0, 0.42) !important;
+    box-shadow:
+      0 0 0 1000px #101A2E inset,
+      inset 0 1px 2px rgba(0, 0, 0, 0.42) !important;
+    -webkit-text-fill-color: #F5F3EC !important;
+    caret-color: #E3B04B !important;
+    border-color: rgba(227, 176, 75, 0.40) !important;
+    transition: background-color 9999s ease-in-out 0s;
+  }
+
+  html.light input:-webkit-autofill,
+  html.light input:-webkit-autofill:hover,
+  html.light input:-webkit-autofill:focus,
+  html.light input:-webkit-autofill:active {
+    -webkit-box-shadow: 0 0 0 1000px #F1EFE8 inset !important;
+    box-shadow: 0 0 0 1000px #F1EFE8 inset !important;
+    -webkit-text-fill-color: #132033 !important;
+    caret-color: #1A2E4C !important;
+    border-color: rgba(26, 46, 76, 0.36) !important;
+  }
+
+  /* Subtle luminous hairline across the top edge of glass panels */
+  .specular-top::before {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.22) 32%,
+      rgba(227, 176, 75, 0.34) 54%,
+      rgba(85, 179, 224, 0.28) 74%,
+      transparent 100%
+    );
+  }
+
+  html.light .specular-top::before {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(26, 46, 76, 0.16) 38%,
+      rgba(184, 132, 36, 0.22) 62%,
+      transparent 100%
+    );
+  }
+
+  /* Precision instrument micro-grid inside ResultCard */
+  .instrument-grid {
+    background-image:
+      linear-gradient(rgba(190, 210, 240, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(190, 210, 240, 0.045) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(ellipse at 85% 15%, black 15%, transparent 72%);
+  }
+
+  html.light .instrument-grid {
+    background-image:
+      linear-gradient(rgba(19, 32, 51, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19, 32, 51, 0.045) 1px, transparent 1px);
+  }
+}
+
+/* Jewel Burnished Harvest Gold (dark) / Royal Navy (light) primary buttons */
+button.bg-primary:not(:disabled),
+a.bg-primary {
+  background-image: linear-gradient(180deg, #F4D27C 0%, #E3B04B 54%, #C48E28 100%);
+  color: #151005;
+  letter-spacing: 0.01em;
+  border: 1px solid rgba(255, 246, 216, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.52),
+    inset 0 -1px 0 rgba(21, 16, 5, 0.24),
+    0 8px 24px -8px rgba(227, 176, 75, 0.48),
+    0 2px 4px rgba(2, 6, 16, 0.36);
+  transition: transform 150ms ease, box-shadow 200ms ease, filter 180ms ease;
+}
+button.bg-primary:hover:not(:disabled),
+a.bg-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 232, 0.60),
+    inset 0 -1px 0 rgba(21, 16, 5, 0.24),
+    0 12px 30px -6px rgba(242, 203, 110, 0.58),
+    0 2px 6px rgba(2, 6, 16, 0.42);
+}
+button.bg-primary:active:not(:disabled),
+a.bg-primary:active {
+  filter: brightness(0.97);
+}
+
+html.light button.bg-primary:not(:disabled),
+html.light a.bg-primary {
+  background-image: linear-gradient(180deg, #274470 0%, #1A2E4C 56%, #122138 100%);
+  color: #FAF8F2;
+  border: 1px solid rgba(155, 108, 18, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 210, 124, 0.24),
+    0 8px 22px -8px rgba(26, 46, 76, 0.44),
+    0 1px 3px rgba(19, 32, 51, 0.14);
+}
+html.light button.bg-primary:hover:not(:disabled),
+html.light a.bg-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(244, 210, 124, 0.34),
+    0 12px 28px -8px rgba(26, 46, 76, 0.50),
+    0 0 18px -6px rgba(184, 132, 36, 0.28);
+}
+
+/* Recessed precision focus ring for glass inputs & selects */
+input.glass:focus-visible,
+textarea.glass:focus-visible,
+button[role="combobox"].glass:focus-visible {
+  outline: none;
+  border-color: rgba(227, 176, 75, 0.70);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.40),
+    0 0 0 3px rgba(227, 176, 75, 0.20),
+    0 0 22px -8px rgba(85, 179, 224, 0.34);
+}
+
+html.light input.glass:focus-visible,
+html.light textarea.glass:focus-visible,
+html.light button[role="combobox"].glass:focus-visible {
+  border-color: rgba(26, 46, 76, 0.62);
+  box-shadow: 0 0 0 3px rgba(26, 46, 76, 0.14);
+}
+
+/* Crisp elevated popovers, dropdown menus, and select lists in both modes */
+[data-radix-popper-content-wrapper] [role="menu"],
+[data-radix-popper-content-wrapper] [role="listbox"] {
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-elegant);
+}
+
+/* Tactile hover elevation for clickable surface cards across both modes */
+.card-interactive {
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 220ms ease;
+}
+.card-interactive:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--color-primary) 34%, transparent);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Compact layout preference toggled from Settings */
+html[data-compact="true"] main {
+  padding-top: 1rem;
+  padding-bottom: 1.5rem;
+}
+html[data-compact="true"] .pref-page-header {
+  margin-bottom: 1.25rem;
+}
+html[data-compact="true"] .pref-stack {
+  gap: 1.25rem;
+}
+html[data-compact="true"] .pref-stack > * + * {
+  margin-top: 1.25rem;
+}
+html[data-compact="true"] .pref-section {
+  padding: 1rem 1.25rem;
+}
+html[data-compact="true"] .pref-section-head {
+  margin-bottom: 0.75rem;
+}
+html[data-compact="true"] .pref-row {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+html[data-compact="true"] .pref-card {
+  padding: 1rem;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 30px -10px rgba(227, 176, 75, 0.36);
+  }
+  50% {
+    box-shadow: 0 0 56px -4px rgba(242, 203, 110, 0.62);
+  }
+}
+
+/* Organic botanical wind sway & calm ambient breathing (GPU transform/opacity only) */
+@keyframes botanical-sway-a {
+  0%, 100% { transform: rotate(0deg); }
+  32% { transform: rotate(1.6deg); }
+  68% { transform: rotate(-1.1deg); }
+}
+@keyframes botanical-sway-b {
+  0%, 100% { transform: rotate(0deg); }
+  38% { transform: rotate(-1.8deg); }
+  74% { transform: rotate(1.2deg); }
+}
+@keyframes botanical-sway-c {
+  0%, 100% { transform: rotate(0deg); }
+  42% { transform: rotate(1.3deg); }
+  78% { transform: rotate(-1.4deg); }
+}
+@keyframes botanical-leaf-flutter {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.4deg); }
+}
+@keyframes botanical-mote-drift {
+  0% { transform: translateY(8px); opacity: 0; }
+  25% { opacity: 0.52; }
+  70% { opacity: 0.35; }
+  100% { transform: translateY(-34px); opacity: 0; }
+}
+@keyframes botanical-auth-breathe-u {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(1.15deg); }
+}
+@keyframes botanical-auth-breathe-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-1.05deg); }
+}
+@keyframes botanical-vein-sheen {
+  0% { stroke-dashoffset: 564; opacity: 0; }
+  18% { opacity: 0.48; }
+  78% { opacity: 0.28; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes botanical-dew-glint {
+  0%, 100% { opacity: 0.78; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+.botanical-sway-a { animation: botanical-sway-a 8.3s ease-in-out infinite; }
+.botanical-sway-b { animation: botanical-sway-b 10.1s ease-in-out infinite; }
+.botanical-sway-c { animation: botanical-sway-c 11.7s ease-in-out infinite; }
+.botanical-leaf-a { animation: botanical-leaf-flutter 6.7s ease-in-out infinite; }
+.botanical-leaf-b { animation: botanical-leaf-flutter 8.9s ease-in-out infinite reverse; }
+.botanical-mote { animation: botanical-mote-drift 9.2s ease-in-out infinite; }
+.botanical-auth-upper { animation: botanical-auth-breathe-u 11.4s ease-in-out infinite; }
+.botanical-auth-lower { animation: botanical-auth-breathe-l 13.8s ease-in-out infinite; }
+.botanical-vein-sheen { animation: botanical-vein-sheen 9.6s ease-in-out infinite; }
+.botanical-dew-glint { animation: botanical-dew-glint 4.8s ease-in-out infinite; }
+
+html.light .auth-form-card a.text-primary {
+  color: #9B6C12;
+}
+html.light .auth-form-card a.text-primary:hover {
+  color: #1A2E4C;
+}
+.auth-panel-seam {
+  background: linear-gradient(180deg, transparent 0%, rgba(85, 179, 224, 0.30) 36%, rgba(227, 176, 75, 0.28) 66%, transparent 100%);
+}
+html.light .auth-panel-seam {
+  background: linear-gradient(180deg, transparent 0%, rgba(26, 46, 76, 0.14) 36%, rgba(184, 132, 36, 0.20) 66%, transparent 100%);
+}
+
+/* Sunflower heliotropic sway + delicate cinematic rainfall (GPU transform/opacity only) */
+@keyframes sunflower-crown-breathe {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(2.4deg) scale(1.016); }
+}
+@keyframes sunflower-dew-drop {
+  0% { transform: translateY(0px) scale(0.75); opacity: 0; }
+  22% { transform: translateY(2px) scale(1); opacity: 0.85; }
+  78% { transform: translateY(56px) scale(0.95); opacity: 0.62; }
+  100% { transform: translateY(78px) scale(0.8); opacity: 0; }
+}
+@keyframes rain-streak {
+  0% { transform: translate3d(0, -40px, 0); opacity: 0; }
+  12% { opacity: 0.72; }
+  82% { opacity: 0.45; }
+  100% { transform: translate3d(-118px, 880px, 0); opacity: 0; }
+}
+@keyframes rain-leaf-tap-a {
+  0%, 72%, 100% { transform: rotate(0deg); }
+  76% { transform: rotate(-1.9deg); }
+  82% { transform: rotate(0.7deg); }
+  88% { transform: rotate(-0.3deg); }
+}
+@keyframes rain-leaf-tap-b {
+  0%, 66%, 100% { transform: rotate(0deg); }
+  70% { transform: rotate(2.1deg); }
+  76% { transform: rotate(-0.8deg); }
+  83% { transform: rotate(0.3deg); }
+}
+@keyframes rain-leaf-tap-c {
+  0%, 78%, 100% { transform: rotate(0deg); }
+  82% { transform: rotate(-1.5deg); }
+  88% { transform: rotate(0.5deg); }
+}
+@keyframes rain-bead-swell {
+  0%, 100% { transform: scale(0.82); opacity: 0.66; }
+  55% { transform: scale(1.12); opacity: 0.96; }
+}
+@keyframes rain-ripple {
+  0% { transform: scale(0.2); opacity: 0; }
+  18% { opacity: 0.48; }
+  100% { transform: scale(1.85); opacity: 0; }
+}
+.sunflower-crown-breathe { animation: sunflower-crown-breathe 12.6s ease-in-out infinite; }
+.sunflower-dew-drop { animation: sunflower-dew-drop 6.8s ease-in infinite; }
+.rain-streak { animation: rain-streak 3.4s linear infinite; }
+.rain-leaf-tap-a { animation: rain-leaf-tap-a 5.8s ease-in-out infinite; }
+.rain-leaf-tap-b { animation: rain-leaf-tap-b 4.9s ease-in-out infinite; }
+.rain-leaf-tap-c { animation: rain-leaf-tap-c 6.4s ease-in-out infinite; }
+.rain-bead-swell { animation: rain-bead-swell 6s ease-in-out infinite; }
+.rain-ripple { animation: rain-ripple 4.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sunflower-crown-breathe,
+  .sunflower-dew-drop,
+  .rain-streak,
+  .rain-leaf-tap-a,
+  .rain-leaf-tap-b,
+  .rain-leaf-tap-c,
+  .rain-bead-swell,
+  .rain-ripple {
+    animation: none !important;
+  }
+  .sunflower-dew-drop,
+  .rain-streak,
+  .rain-ripple {
+    opacity: 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .botanical-sway-a,
+  .botanical-sway-b,
+  .botanical-sway-c,
+  .botanical-leaf-a,
+  .botanical-leaf-b,
+  .botanical-mote,
+  .botanical-auth-upper,
+  .botanical-auth-lower,
+  .botanical-vein-sheen,
+  .botanical-dew-glint {
+    animation: none !important;
+  }
+  .botanical-mote,
+  .botanical-vein-sheen {
+    opacity: 0 !important;
+  }
+}
