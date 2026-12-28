@@ -1,54 +1,60 @@
-# 🌱 SMART AI FARMING
+# 🌱 Smart AI Farming
 
-An AI-powered agriculture platform that helps farmers make data-driven decisions through machine learning and deep learning models.
+An AI-powered precision agriculture platform that helps farmers make data-driven decisions through machine learning and deep learning models — featuring a redesigned dual-theme React workspace, a hardened Express 5 + MySQL backend with a unified AI proxy, and five Flask ML microservices.
 
 ---
 
 ## 🚀 Features
 
-- Crop Recommendation
-- Disease Detection
-- Fertilizer Recommendation
-- Irrigation Recommendation
-- Yield Prediction
-- Authentication System
+- **Crop Recommendation** — Random Forest classifier for soil N-P-K and climate inputs
+- **Disease Detection** — CNN leaf-disease diagnosis (`multipart/form-data` image upload)
+- **Fertilizer Recommendation** — optimal NPK mix matching soil, crop, and climate data
+- **Irrigation Recommendation** — water-need classification (`Low`, `Medium`, `High`)
+- **Yield Prediction** — Random Forest regressor forecasting harvest output (`hg/ha`)
+- **Authentication & Security** — registration, login, HS256 JWT, protected routes, cross-tab session sync, and SHA-256 hashed 10-minute password-reset tokens *(email disabled safely by default)*
+- **Dual-Theme Workspace & Preferences** — **Midnight Sapphire & Harvest Gold** (Dark) and **Porcelain Ivory & Royal Navy** (Light) themes, plus **Compact layout** and saved device preferences
+- **Profile, Settings & About Me** — farmer profile view, workspace preferences, and architecture overview pages (`/about` & `/app/about`)
 
 ---
 
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React 19
-- TypeScript
-- Vite 8
-- Tailwind CSS v4
-- TanStack Start / TanStack Router / TanStack Query
-- shadcn/ui
-- Motion (`motion`)
+- **React 19** & **TypeScript**
+- **Vite 8** & **TanStack Start / Router / Query**
+- **Tailwind CSS v4** & **shadcn/ui**
+- **Motion** (`motion`) & **Lucide Icons**
 
 ### Backend
-- Node.js (20+, built-in `crypto`)
-- Express.js 5
-- MySQL (`mysql2`)
-- JWT (`jsonwebtoken`, HS256) & `bcryptjs`
-- Nodemailer 11 *(optional — safely disabled by default)*
+- **Node.js 20+** *(built-in `crypto`)*
+- **Express 5** *(REST API + `/api/ai/*` reverse proxy)*
+- **MySQL** (`mysql2` connection pool with parameterized queries)
+- **JWT** (`jsonwebtoken`, HS256) & **`bcryptjs`**
+- **Nodemailer 11** *(optional — safely returns `503` when unconfigured)*
 
 ### AI / ML
-- Python (3.15 for tabular services; 3.12 venv for `disease-model`)
-- Flask & Flask-CORS
-- TensorFlow / Keras *(disease detection)*
-- Scikit-Learn, NumPy, Pandas, Joblib
+- **Python** (`3.15` for tabular services; isolated `3.12` venv for TensorFlow `disease-model`)
+- **Flask** & **Flask-CORS**
+- **TensorFlow / Keras** *(plant leaf disease detection)*
+- **Scikit-Learn**, **NumPy**, **Pandas**, **Joblib**
 
 ---
 
 ## 🏗️ System Architecture
 
-<!-- ADD YOUR ARCHITECTURE IMAGE HERE -->
+```mermaid
+flowchart LR
+  User["Browser / Phone / Tablet"] --> FE["React 19 + TanStack Start\n(Dev: :8080/:8081)"]
+  FE -->|"REST JSON / multipart\n/api/auth/* · /api/ai/* · /api/health"| BE["Node.js + Express 5\nAPI & AI Proxy (:5000)"]
+  BE -->|"Parameterized pool (:3306)"| DB[("MySQL\nsmart_ai_farming")]
+  BE -->|"Private loopback"| CROP["Crop Flask (:8000)"]
+  BE -->|"Private loopback"| DIS["Disease Flask (:8001)\nTensorFlow / Keras"]
+  BE -->|"Private loopback"| FERT["Fertilizer Flask (:8002)"]
+  BE -->|"Private loopback"| IRR["Irrigation Flask (:8003)"]
+  BE -->|"Private loopback"| YLD["Yield Flask (:8004)"]
+  BE -.->|"Optional SMTP\n(503 when disabled)"| MAIL["Gmail SMTP"]
+```
 
-<p align="center">
- <img width="1536" height="1024" alt="ChatGPT Image Jun 14, 2026, 05_55_22 PM" src="https://github.com/user-attachments/assets/733336c1-ab3b-44a7-87ef-58459d54df1b" />
-
-</p>
 ---
 
 ## 📂 Project Structure
@@ -56,31 +62,54 @@ An AI-powered agriculture platform that helps farmers make data-driven decisions
 ```text
 SmartAIFarming
 │
-├── frontend/                   # Active React + TypeScript + TanStack Start UI
+├── frontend/                   # Active React 19 + TypeScript + TanStack Start UI
 ├── frontend-old/               # Legacy Vite frontend (archived)
 ├── backend/                    # Node.js + Express 5 API & AI proxy
-│   └── database/schema.sql     # MySQL schema (smart_ai_farming)
+│   ├── config/db.js            # MySQL pool configuration
+│   ├── controller/             # Auth & password-reset logic
+│   ├── database/schema.sql     # MySQL schema (smart_ai_farming)
+│   ├── middleware/             # JWT protection (authMiddleWare.js)
+│   ├── models/User.js          # Parameterized MySQL queries
+│   ├── routes/                 # authRoutes, aiRoutes, dev-only testRoutes
+│   └── utils/                  # LAN/CORS network helper & guarded sendEmail
 ├── crop-model/                 # Flask service (:8000)
 ├── disease-model/              # Flask + TensorFlow service (:8001) + requirements.txt
 ├── fertilizer-model/           # Flask service (:8002)
 ├── irrigation-model/           # Flask service (:8003)
 ├── yield_model/                # Flask service (:8004)
-├── datasets/                   # Datasets (PlantVillage images are gitignored)
-├── requirements.txt            # Python deps for the 4 tabular AI services
-└── DEPLOYMENT.md               # Local, LAN/hotspot, and production guide
+├── datasets/                   # Tabular CSVs (PlantVillage images are gitignored)
+├── docs/screenshots/           # Current UI screenshots used in this README
+└── requirements.txt            # Python deps for the 4 tabular AI services
 ```
 
 > **Note:** Trained model files (`*.pkl`, `*.h5`), `.env` files, `node_modules/`, Python `venv/`, and `datasets/PlantVillage/` are gitignored and not included in the repository.
 
 ---
 
-## 🔑 Authentication Features
+## 🔌 Backend API Overview
 
-- User Registration & Login (`bcryptjs` + HS256 JWT)
-- Protected Routes & Profile Management
-- Cross-tab Session Sync (`AuthProvider`)
-- Forgot Password & Reset Password *(SHA-256 hashed 10-minute tokens)*
-  - **Email disabled by default:** If `EMAIL_USER` / `EMAIL_PASS` in `backend/.env` are blank or left as placeholders, `/api/auth/forgot-password` cleanly returns HTTP `503` (`"Password reset email is currently disabled"`) without attempting SMTP or writing reset tokens.
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/auth/register` | Public | Create a new user account |
+| `POST` | `/api/auth/login` | Public | Authenticate and receive an HS256 JWT |
+| `GET` | `/api/auth/profile` | JWT | Fetch the signed-in user profile |
+| `POST` | `/api/auth/forgot-password` | Public | Sends reset link *(returns `503` when email is disabled/placeholder)* |
+| `POST` | `/api/auth/reset-password/:token` | Public | Reset password with a 10-minute SHA-256 token |
+| `POST` | `/api/ai/crop/predict` | Public | Proxy to `crop-model` (`:8000/predict`) |
+| `POST` | `/api/ai/disease/predict` | Public | Multipart proxy to `disease-model` (`:8001/predict`, max 12 MB) |
+| `POST` | `/api/ai/fertilizer/predict` | Public | Proxy to `fertilizer-model` (`:8002/predict`) |
+| `POST` | `/api/ai/irrigation/predict` | Public | Proxy to `irrigation-model` (`:8003/predict`) |
+| `POST` | `/api/ai/yield/predict` | Public | Proxy to `yield_model` (`:8004/predict`) |
+| `GET` | `/api/health` | Public | Reports MySQL connectivity and AI service status |
+
+---
+
+## 🔑 Authentication & Email Safety
+
+- Passwords hashed with **`bcryptjs`**; sessions signed with **HS256 JWT** and synchronized across browser tabs via `AuthProvider`.
+- Reset tokens are **SHA-256 hashed** with a **10-minute expiry**.
+- **Email disabled by default:** If `EMAIL_USER` / `EMAIL_PASS` in `backend/.env` are blank or left as placeholders (`your_gmail_address@gmail.com` / `your_gmail_app_password`), `/api/auth/forgot-password` returns HTTP `503` (`"Password reset email is currently disabled"`) before querying the DB or writing reset tokens.
+- `GET /api/test/send-email` is mounted only when `NODE_ENV !== "production"`, requires JWT authentication, and enforces the same `503` guard with no hardcoded email address.
 
 ---
 
@@ -101,12 +130,12 @@ Start MySQL (e.g. via XAMPP) and import `backend/database/schema.sql` to create 
 
 ```bash
 cd backend
-cp .env.example .env   # On Windows PowerShell: Copy-Item .env.example .env
+cp .env.example .env   # Windows PowerShell: Copy-Item .env.example .env
 npm install
 npm run dev
 ```
 
-Update `backend/.env` with your MySQL credentials (`DB_*`) and a strong random `JWT_SECRET`. You can leave `EMAIL_USER` and `EMAIL_PASS` as their placeholder defaults until you are ready to enable Gmail password-reset emails.
+Update `backend/.env` with your MySQL credentials (`DB_*`) and a strong random `JWT_SECRET`. Leave `EMAIL_USER` and `EMAIL_PASS` as their placeholder defaults until you are ready to configure a Gmail App Password.
 
 ### 4. Frontend Setup
 
@@ -126,16 +155,16 @@ The 4 tabular services (`crop-model`, `fertilizer-model`, `irrigation-model`, `y
 pip install -r requirements.txt
 ```
 
-`disease-model` requires TensorFlow (not available on Python 3.15), so use an isolated **Python 3.12** virtual environment with `disease-model/requirements.txt`:
+`disease-model` requires TensorFlow (not available on Python 3.15), so create an isolated **Python 3.12** virtual environment using `disease-model/requirements.txt`:
 
 ```bash
 cd disease-model
 py -3.12 -m venv venv
-venv\Scripts\activate      # On macOS/Linux: source venv/bin/activate
+venv\Scripts\activate      # macOS/Linux: source venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Once trained `.pkl` / `.h5` model files are generated in each model folder, start each Flask service in its own terminal (all stay private behind the backend proxy on `127.0.0.1`):
+Once trained `.pkl` / `.h5` model files are generated in each model folder, start each Flask service in its own terminal (each listens privately behind the backend proxy on `127.0.0.1`):
 
 ```bash
 cd crop-model       && python app.py   # port 8000
@@ -145,69 +174,60 @@ cd irrigation-model && python app.py   # port 8003
 cd yield_model      && python app.py   # port 8004
 ```
 
-Check backend, MySQL, and AI service status at `http://localhost:5000/api/health`. For **same Wi-Fi / mobile hotspot** and **production HTTPS** instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
+Verify connectivity at `http://localhost:5000/api/health`.
 
 ---
 
 ## 📸 Screenshots
 
+*(Captured from the revised frontend using a demo session.)*
+
 ### Landing Page
-<img width="909" height="472" alt="Landing Page" src="https://github.com/user-attachments/assets/e888f9ae-12d9-4e1d-a535-ff645c9f628e" />
+![Landing Page](docs/screenshots/landing.png)
 
 ### Login Page
-<img width="947" height="476" alt="Login Page" src="https://github.com/user-attachments/assets/5401a668-6f4e-4f06-a8ff-837954d2a6b0" />
+![Login Page](docs/screenshots/login.png)
 
-### Dashboard
-<img width="925" height="462" alt="Dashboard" src="https://github.com/user-attachments/assets/a2da9588-5b88-4ab7-ab5d-dddfbec04cbb" />
+### Dashboard — Dark Theme (Midnight Sapphire & Harvest Gold)
+![Dashboard Dark Theme](docs/screenshots/dashboard.png)
+
+### Dashboard — Light Theme (Porcelain Ivory & Royal Navy)
+![Dashboard Light Theme](docs/screenshots/dashboard-light.png)
 
 ### Crop Recommendation
-<img width="935" height="470" alt="Crop Recommendation" src="https://github.com/user-attachments/assets/5f649dd7-c9c2-460b-aa36-3a591b36d401" />
+![Crop Recommendation](docs/screenshots/crop.png)
 
 ### Disease Detection
-<img width="943" height="466" alt="Disease Detection" src="https://github.com/user-attachments/assets/20a82e18-ddad-4751-8c69-9aea1be3678a" />
+![Disease Detection](docs/screenshots/disease.png)
 
 ### Fertilizer Recommendation
-<img width="956" height="467" alt="Fertilizer Recommendation" src="https://github.com/user-attachments/assets/22d5517c-eb25-4a82-9893-2227ac837ffd" />
+![Fertilizer Recommendation](docs/screenshots/fertilizer.png)
 
 ### Irrigation Recommendation
-<img width="941" height="475" alt="Irrigation Recommendation" src="https://github.com/user-attachments/assets/c992050f-40f7-4606-9046-0726a813af4e" />
+![Irrigation Recommendation](docs/screenshots/irrigation.png)
 
 ### Yield Prediction
-<img width="952" height="462" alt="Yield Prediction" src="https://github.com/user-attachments/assets/a31c448c-010c-4473-a317-cf2926b49e28" />
+![Yield Prediction](docs/screenshots/yield.png)
 
 ### Profile Page
-<img width="938" height="478" alt="Profile Page" src="https://github.com/user-attachments/assets/f3b25a9c-6228-4d91-8acc-7eb8c3c3326f" />
+![Profile Page](docs/screenshots/profile.png)
+
+### About Me Page
+![About Me Page](docs/screenshots/about.png)
+
+### Settings Page
+![Settings Page](docs/screenshots/settings.png)
 
 ---
-## ⚠️ Challenges Faced
 
-During the development of Smart AI Farming, several technical challenges were encountered:
+## ⚠️ Key Engineering Challenges Solved
 
-### Authentication & Security
-- Migrated from MongoDB/Mongoose to MySQL (`mysql2` connection pool with parameterized queries).
-- Implemented HS256 JWT authentication, SHA-256 hashed 10-minute password-reset tokens, and safe `503` handling when email credentials are disabled or left as placeholders.
-- Protected frontend and backend routes and added cross-tab session synchronization.
+- **MySQL Migration & Security** — Replaced MongoDB/Mongoose with a parameterized `mysql2` pool, implemented HS256 JWT + `bcryptjs` auth, SHA-256 hashed 10-minute reset tokens, cross-tab session sync, and a safe `503` guard for unconfigured email credentials.
+- **Unified AI Proxy** — Routed all 5 Flask ML services (`:8000–:8004`) through Express (`/api/ai/*`) with timeouts, multipart size limiting (12 MB), and a `/api/health` status endpoint so browsers never need direct access to model ports.
+- **Split Python Environments** — Separated the 4 tabular scikit-learn services (`requirements.txt`, Python 3.15) from the TensorFlow CNN service (`disease-model/requirements.txt`, Python 3.12 venv).
+- **Redesigned Dual-Theme UI** — Rebuilt the frontend in React 19, TanStack Start, Tailwind v4, and shadcn/ui with Midnight Sapphire & Harvest Gold (Dark), Porcelain Ivory & Royal Navy (Light), compact layout mode, and accessible motion.
 
-### AI Model Integration
-- Integrated multiple Flask-based machine learning services behind a unified Express proxy (`/api/ai/*`) and health endpoint (`/api/health`).
-- Split Python environments between tabular models (`requirements.txt`, Python 3.15) and TensorFlow disease detection (`disease-model/requirements.txt`, Python 3.12).
-
-### Disease Detection
-- Trained and deployed a CNN-based disease detection model using plant leaf images.
-- Handled image upload and prediction workflows.
-
-### Data Processing
-- Cleaned and preprocessed agricultural datasets for accurate predictions.
-- Managed feature encoding and model compatibility.
-
-### Deployment Challenges
-- Configuring separate AI services and backend APIs.
-- Handling environment variables and dependency management across modules.
-
-### Frontend Development
-- Building a responsive and modern user interface.
-- Managing state, routing, and API integration across multiple modules.
-
+---
 
 ## 👨‍💻 Credits & Repository
 
