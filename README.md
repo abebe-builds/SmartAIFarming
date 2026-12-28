@@ -18,24 +18,26 @@ An AI-powered agriculture platform that helps farmers make data-driven decisions
 ## 🛠️ Tech Stack
 
 ### Frontend
-- React
+- React 19
 - TypeScript
-- Tailwind CSS
-- TanStack Router
-- ShadCN UI
+- Vite 8
+- Tailwind CSS v4
+- TanStack Start / TanStack Router / TanStack Query
+- shadcn/ui
+- Motion (`motion`)
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB
-- JWT
-- Nodemailer
+- Node.js (20+, built-in `crypto`)
+- Express.js 5
+- MySQL (`mysql2`)
+- JWT (`jsonwebtoken`, HS256) & `bcryptjs`
+- Nodemailer 11 *(optional — safely disabled by default)*
 
 ### AI / ML
-- Python
-- Flask
-- TensorFlow
-- Scikit-Learn
+- Python (3.15 for tabular services; 3.12 venv for `disease-model`)
+- Flask & Flask-CORS
+- TensorFlow / Keras *(disease detection)*
+- Scikit-Learn, NumPy, Pandas, Joblib
 
 ---
 
@@ -52,49 +54,61 @@ An AI-powered agriculture platform that helps farmers make data-driven decisions
 ## 📂 Project Structure
 
 ```text
-SMART-AI-FARMING
+SmartAIFarming
 │
-├── frontend/
-├── backend/
-├── crop-model/
-├── disease-model/
-├── fertilizer-model/
-├── irrigation-model/
-├── yield-model/
-└── datasets/
+├── frontend/                   # Active React + TypeScript + TanStack Start UI
+├── frontend-old/               # Legacy Vite frontend (archived)
+├── backend/                    # Node.js + Express 5 API & AI proxy
+│   └── database/schema.sql     # MySQL schema (smart_ai_farming)
+├── crop-model/                 # Flask service (:8000)
+├── disease-model/              # Flask + TensorFlow service (:8001) + requirements.txt
+├── fertilizer-model/           # Flask service (:8002)
+├── irrigation-model/           # Flask service (:8003)
+├── yield_model/                # Flask service (:8004)
+├── datasets/                   # Datasets (PlantVillage images are gitignored)
+├── requirements.txt            # Python deps for the 4 tabular AI services
+└── DEPLOYMENT.md               # Local, LAN/hotspot, and production guide
 ```
+
+> **Note:** Trained model files (`*.pkl`, `*.h5`), `.env` files, `node_modules/`, Python `venv/`, and `datasets/PlantVillage/` are gitignored and not included in the repository.
 
 ---
 
 ## 🔑 Authentication Features
 
-- User Registration
-- Login
-- JWT Authentication
-- Protected Routes
-- Forgot Password
-- Reset Password
-- Profile Management
+- User Registration & Login (`bcryptjs` + HS256 JWT)
+- Protected Routes & Profile Management
+- Cross-tab Session Sync (`AuthProvider`)
+- Forgot Password & Reset Password *(SHA-256 hashed 10-minute tokens)*
+  - **Email disabled by default:** If `EMAIL_USER` / `EMAIL_PASS` in `backend/.env` are blank or left as placeholders, `/api/auth/forgot-password` cleanly returns HTTP `503` (`"Password reset email is currently disabled"`) without attempting SMTP or writing reset tokens.
 
 ---
 
 ## ⚙️ Installation
 
-### Clone Repository
+### 1. Clone Repository
 
 ```bash
-git clone https://github.com/Fahad7177-jeh/AI-Driven-Smart-Agriculture-Platform.git
+git clone https://github.com/abebe-builds/SmartAIFarming.git
+cd SmartAIFarming
 ```
 
-### Backend Setup
+### 2. MySQL Database Setup
+
+Start MySQL (e.g. via XAMPP) and import `backend/database/schema.sql` to create the `smart_ai_farming` database and `users` table.
+
+### 3. Backend Setup
 
 ```bash
 cd backend
+cp .env.example .env   # On Windows PowerShell: Copy-Item .env.example .env
 npm install
 npm run dev
 ```
 
-### Frontend Setup
+Update `backend/.env` with your MySQL credentials (`DB_*`) and a strong random `JWT_SECRET`. You can leave `EMAIL_USER` and `EMAIL_PASS` as their placeholder defaults until you are ready to enable Gmail password-reset emails.
+
+### 4. Frontend Setup
 
 ```bash
 cd frontend
@@ -102,24 +116,36 @@ npm install
 npm run dev
 ```
 
-### AI Models
+*(Optional)* For production or custom backend URLs, copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL`. In local/LAN dev mode, leave it blank — the frontend automatically targets `http://<current-hostname>:5000`.
+
+### 5. AI Models Setup
+
+The 4 tabular services (`crop-model`, `fertilizer-model`, `irrigation-model`, `yield_model`) use `requirements.txt` (verified on **Python 3.15.0**):
 
 ```bash
-cd crop-model
-python app.py
-
-cd disease-model
-python app.py
-
-cd fertilizer-model
-python app.py
-
-cd irrigation-model
-python app.py
-
-cd yield-model
-python app.py
+pip install -r requirements.txt
 ```
+
+`disease-model` requires TensorFlow (not available on Python 3.15), so use an isolated **Python 3.12** virtual environment with `disease-model/requirements.txt`:
+
+```bash
+cd disease-model
+py -3.12 -m venv venv
+venv\Scripts\activate      # On macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Once trained `.pkl` / `.h5` model files are generated in each model folder, start each Flask service in its own terminal (all stay private behind the backend proxy on `127.0.0.1`):
+
+```bash
+cd crop-model       && python app.py   # port 8000
+cd disease-model    && python app.py   # port 8001 (use disease-model/venv)
+cd fertilizer-model && python app.py   # port 8002
+cd irrigation-model && python app.py   # port 8003
+cd yield_model      && python app.py   # port 8004
+```
+
+Check backend, MySQL, and AI service status at `http://localhost:5000/api/health`. For **same Wi-Fi / mobile hotspot** and **production HTTPS** instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ---
 
@@ -158,13 +184,13 @@ python app.py
 During the development of Smart AI Farming, several technical challenges were encountered:
 
 ### Authentication & Security
-- Implemented JWT-based authentication.
-- Developed secure password reset functionality using email tokens.
-- Protected frontend and backend routes from unauthorized access.
+- Migrated from MongoDB/Mongoose to MySQL (`mysql2` connection pool with parameterized queries).
+- Implemented HS256 JWT authentication, SHA-256 hashed 10-minute password-reset tokens, and safe `503` handling when email credentials are disabled or left as placeholders.
+- Protected frontend and backend routes and added cross-tab session synchronization.
 
 ### AI Model Integration
-- Integrated multiple Flask-based machine learning services with the Node.js backend.
-- Managed communication between frontend, backend, and AI models.
+- Integrated multiple Flask-based machine learning services behind a unified Express proxy (`/api/ai/*`) and health endpoint (`/api/health`).
+- Split Python environments between tabular models (`requirements.txt`, Python 3.15) and TensorFlow disease detection (`disease-model/requirements.txt`, Python 3.12).
 
 ### Disease Detection
 - Trained and deployed a CNN-based disease detection model using plant leaf images.
@@ -183,10 +209,7 @@ During the development of Smart AI Farming, several technical challenges were en
 - Managing state, routing, and API integration across multiple modules.
 
 
-## 👨‍💻 Author
+## 👨‍💻 Credits & Repository
 
-Shaik Fahad Jahangir
-
-LinkedIn: https://www.linkedin.com/in/shaik-fahad-jahangir-3746b92b6/
-
-GitHub: https://github.com/Fahad7177-jeh
+- **Repository:** https://github.com/abebe-builds/SmartAIFarming
+- **Original Base Project:** Shaik Fahad Jahangir ([LinkedIn](https://www.linkedin.com/in/shaik-fahad-jahangir-3746b92b6/) · [GitHub](https://github.com/Fahad7177-jeh))

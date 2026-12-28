@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Fahad7177-jeh/AI-Based-Smart-Farming-Assistant.git"
+    "url": "git+https://github.com/abebe-builds/SmartAIFarming.git"
   },
   "keywords": [],
   "author": "Fahad",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/Fahad7177-jeh/AI-Based-Smart-Farming-Assistant/issues"
+    "url": "https://github.com/abebe-builds/SmartAIFarming/issues"
   },
-  "homepage": "https://github.com/Fahad7177-jeh/AI-Based-Smart-Farming-Assistant#readme",
+  "homepage": "https://github.com/abebe-builds/SmartAIFarming#readme",
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
